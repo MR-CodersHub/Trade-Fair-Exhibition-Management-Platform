@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Create your ExpoSphere exhibitor or visitor account to reserve booths, book passes, and manage upcoming exhibitions.">
+  <title>Create Account | ExpoSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+    <!-- LEFT: Exhibition Brand Identity Panel -->
+    <aside class="auth-visual">
+      <img src="assets/images/hero-pavilion.jpg" alt="ExpoSphere international exhibition hall entrance">
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+
+      <div class="auth-visual-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+          <span>
+            <strong style="color:#fff">ExpoSphere</strong>
+            <small style="color:rgba(226,232,240,0.8)">CONNECT &middot; EXHIBIT &middot; GROW</small>
+          </span>
+        </a>
+        <a class="auth-back-pill" href="index.html">&larr; Back to Home</a>
+      </div>
+
+      <div class="auth-visual-copy">
+        <span class="auth-gold-kicker">UNIFIED EXHIBITOR &amp; VISITOR PORTAL</span>
+        <h2>Start Your Next <span class="subtopic-orange">Exhibition.</span></h2>
+        <p>One verified account connects your organization to interactive floor plan bookings, instant QR passes, and direct organizer support.</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Focused Account Creation Form -->
+    <section class="auth-panel" aria-label="Create an ExpoSphere account">
+      <div class="auth-panel-top">
+        <a class="auth-mobile-home" href="index.html">&larr; Back to Home</a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">&#9790;</button>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div class="auth-header">
+          <span class="eyebrow">GET STARTED</span>
+          <h1>Create Your <span class="subtopic-orange">Account.</span></h1>
+          <p>Register as an Exhibitor or Visitor to access ExpoSphere floor plans, registrations, and booking tools.</p>
+        </div>
+
+        <form id="authRegisterForm" class="auth-form" novalidate>
+          <!-- Account Type Pill Switcher -->
+          <div class="auth-field">
+            <label for="regRole">Account Type</label>
+            <div class="auth-role-tabs" role="radiogroup" aria-label="Account type">
+              <button type="button" class="auth-role-btn active" data-reg-role="Exhibitor">Exhibitor</button>
+              <button type="button" class="auth-role-btn" data-reg-role="Visitor">Visitor</button>
+            </div>
+            <input type="hidden" id="regRole" name="role" value="Exhibitor">
+          </div>
+
+          <div class="auth-field">
+            <label for="regName">Full Name</label>
+            <input id="regName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+
+          <div class="auth-two-col">
+            <div class="auth-field">
+              <label for="regEmail">Email Address</label>
+              <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <div class="auth-field">
+              <label for="regPhone">Phone Number</label>
+              <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="auth-two-col">
+            <div class="auth-field">
+              <label for="regPassword">Password</label>
+              <div class="auth-pw-wrap">
+                <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="Min. 6 characters" required>
+                <button type="button" class="auth-pw-toggle" data-toggle-pw="regPassword" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="regConfirmPassword">Confirm Password</label>
+              <div class="auth-pw-wrap">
+                <input id="regConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password" required>
+                <button type="button" class="auth-pw-toggle" data-toggle-pw="regConfirmPassword" aria-label="Show password">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="authRegMsg" class="auth-msg" role="status"></div>
+
+          <button type="submit" class="btn auth-submit-btn">Create Account &rarr;</button>
+
+          <p class="auth-switch">
+            Already have an account? <a href="login.html" id="toLoginLink">Sign In &rarr;</a>
+          </p>
+        </form>
+      </div>
+
+      <footer class="auth-mini-footer">
+        <span>&copy; <span id="year"></span> ExpoSphere</span>
+        <div>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="faq.html">Terms &amp; Conditions</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

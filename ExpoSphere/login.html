@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sign in to ExpoSphere to manage your exhibitions, booth bookings, visitor passes, and business connections.">
+  <title>Sign In | ExpoSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+    <!-- LEFT: Exhibition Brand Identity Panel -->
+    <aside class="auth-visual">
+      <img src="assets/images/gallery-panoramic-expo.jpg" alt="ExpoSphere international exhibition concourse">
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+
+      <div class="auth-visual-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+          <span>
+            <strong style="color:#fff">ExpoSphere</strong>
+            <small style="color:rgba(226,232,240,0.8)">CONNECT &middot; EXHIBIT &middot; GROW</small>
+          </span>
+        </a>
+        <a class="auth-back-pill" href="index.html">&larr; Back to Home</a>
+      </div>
+
+      <div class="auth-visual-copy">
+        <span class="auth-gold-kicker">INTERNATIONAL EXHIBITION PLATFORM</span>
+        <h2>Where Industries <span class="subtopic-orange">Connect.</span></h2>
+        <p>Discover opportunities. Build connections. Experience innovation across global trade fairs, exhibition halls, and live pavilions.</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Focused Authentication Workspace -->
+    <section class="auth-panel" aria-label="Sign in to ExpoSphere">
+      <div class="auth-panel-top">
+        <a class="auth-mobile-home" href="index.html">&larr; Back to Home</a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">&#9790;</button>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div class="auth-header">
+          <span class="eyebrow">EXPOSPHERE ACCOUNT</span>
+          <h1>Welcome Back to <span class="subtopic-orange">ExpoSphere.</span></h1>
+          <p>Sign in to manage your exhibitions, bookings, visitor passes, and business opportunities.</p>
+        </div>
+
+        <form id="authLoginForm" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="auth-pw-wrap">
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="auth-meta-row">
+            <label class="auth-check">
+              <input id="loginRemember" type="checkbox" checked>
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="auth-link-btn" id="forgotPwBtn">Forgot Password?</button>
+          </div>
+
+          <div id="forgotPwBox" class="auth-forgot-box" hidden>
+            <p>Enter your registered email address above and click <strong>Send Reset Link</strong> to recover access.</p>
+            <button type="button" class="btn btn-outline-dark" id="sendResetBtn" style="padding:8px 14px;font-size:12px">Send Reset Link</button>
+          </div>
+
+          <div id="authLoginMsg" class="auth-msg" role="status"></div>
+
+          <button type="submit" class="btn auth-submit-btn">Sign In &rarr;</button>
+
+          <div class="auth-divider"><span>or</span></div>
+
+          <button type="button" class="auth-google-btn" id="googleSignInBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.2A7.2 7.2 0 0 1 4.9 12c0-.8.1-1.5.4-2.2V6.7H1.3A12 12 0 0 0 0 12c0 1.9.5 3.8 1.3 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <p class="auth-switch">
+            Don&rsquo;t have an account? <a href="register.html" id="toRegisterLink">Create Account &rarr;</a>
+          </p>
+        </form>
+      </div>
+
+      <footer class="auth-mini-footer">
+        <span>&copy; <span id="year"></span> ExpoSphere</span>
+        <div>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="faq.html">Terms &amp; Conditions</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

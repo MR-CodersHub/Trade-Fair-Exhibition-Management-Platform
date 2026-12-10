@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="About ExpoSphere — Our expertise in organizing international trade fairs, managing exhibitions, and connecting global industries.">
+  <title>About Us | ExpoSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+        <span>
+          <strong>ExpoSphere</strong>
+          <small>CONNECT &middot; EXHIBIT &middot; GROW</small>
+        </span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About Us</a>
+        <a href="events.html">Events</a>
+        <a href="floor-plan.html">Floor Plan</a>
+        <a href="sponsorship.html">Sponsorship</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">&#9790;</button>
+        <div class="profile-wrap">
+          <button class="profile-btn" id="profileToggle" aria-label="User menu"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg></button>
+          <div class="profile-menu" id="profileMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="exhibitor-registration.html">Exhibitor Registration</a>
+            <a href="visitor-registration.html">Visitor Registration</a>
+            <a href="my-bookings.html">My Bookings</a>
+          </div>
+        </div>
+        <a class="btn" href="events.html">Explore Events &#8599;</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="events.html">Events</a>
+      <a href="floor-plan.html">Floor Plan</a>
+      <a href="sponsorship.html">Sponsorship</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="exhibitor-registration.html">Exhibitor Registration</a>
+      <a href="visitor-registration.html">Visitor Registration</a>
+      <a href="login.html">Login / Bookings</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. ABOUT HERO – REPLICATED HOME ORBITAL DESIGN WITH NEON MONTAGE -->
+    <section class="home-orbital-hero ab-orbital-hero" aria-label="About ExpoSphere Hero">
+      <div class="home-hero-cosmos" aria-hidden="true"></div>
+
+      <!-- Animated Rotating Orbital Energy Rings behind Montage -->
+      <div class="ab-orbit-stage sp-orbit-up" aria-hidden="true">
+        <canvas id="aboutOrbitCanvas"></canvas>
+      </div>
+
+      <!-- Floating Holographic About Us Exhibition Montage -->
+      <div class="ab-montage-layer ab-hero-montage-up">
+        <img src="assets/images/about-hero-montage.jpg" alt="Holographic montage of ExpoSphere architectural atrium, event organizers reviewing booth blueprints, and plenary auditorium">
+      </div>
+
+      <!-- Left-Aligned About Content, Glow Buttons & Bottom 4 Quick Pillars -->
+      <div class="container home-hero-inner">
+        <div class="home-hero-copy">
+          <span class="home-hero-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            About ExpoSphere &middot; Since 2001
+          </span>
+          <h1>
+            We Don&rsquo;t Just Organize<br>
+            <span class="home-hero-accent">Events. We Create</span><br>
+            Opportunities.
+          </h1>
+          <p>
+            Bringing exhibitors, visitors, and global industry leaders together through exceptional trade fairs, meaningful connections, and unforgettable exhibition experiences.
+          </p>
+          <div class="hero-ref-actions">
+            <a class="btn-pill-coral" href="#our-story">Discover Our Story &rarr;</a>
+            <a class="btn-pill-glass" href="events.html">&#9654; Explore Our Events</a>
+          </div>
+        </div>
+
+        <div class="home-hero-features">
+          <a class="home-feat-item" href="#our-story">
+            <span class="home-feat-ico">
+              <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <span><strong>Our Story</strong><small>20+ Years Heritage</small></span>
+          </a>
+          <a class="home-feat-item" href="#mission-vision">
+            <span class="home-feat-ico">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </span>
+            <span><strong>Mission</strong><small>&amp; Global Vision</small></span>
+          </a>
+          <a class="home-feat-item" href="#our-team">
+            <span class="home-feat-ico">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span><strong>Exhibition</strong><small>Leadership Team</small></span>
+          </a>
+          <a class="home-feat-item" href="#core-values">
+            <span class="home-feat-ico">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span><strong>Core</strong><small>Platform Values</small></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Smooth Scrolling Network Strip -->
+      <div class="ab-hero-marquee" aria-hidden="true">
+        <div class="ab-marquee-track">
+          <span>140+ GLOBAL TRADE FAIRS</span>
+          <b>&middot;</b>
+          <span>18,500+ EXHIBITING BRANDS</span>
+          <b>&middot;</b>
+          <span>65+ CONNECTED COUNTRIES</span>
+          <b>&middot;</b>
+          <span>SINGAPORE &middot; DUBAI &middot; LONDON &middot; TOKYO &middot; FRANKFURT</span>
+          <b>&middot;</b>
+          <span>420K+ DELEGATE PASSES</span>
+          <b>&middot;</b>
+          <span>140+ GLOBAL TRADE FAIRS</span>
+          <b>&middot;</b>
+          <span>18,500+ EXHIBITING BRANDS</span>
+          <b>&middot;</b>
+          <span>65+ CONNECTED COUNTRIES</span>
+          <b>&middot;</b>
+          <span>SINGAPORE &middot; DUBAI &middot; LONDON &middot; TOKYO &middot; FRANKFURT</span>
+          <b>&middot;</b>
+          <span>420K+ DELEGATE PASSES</span>
+          <b>&middot;</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. WHO WE ARE (Asymmetrical Editorial + Circular Halo Frame) -->
+    <section class="section reveal" id="who-we-are">
+      <div class="container ab-who-grid">
+        <div>
+          <span class="eyebrow">02 · WHO WE ARE</span>
+          <h2 class="heading-two-tone">More Than an <span class="orange">Exhibition Organizer.</span></h2>
+          <p>
+            At ExpoSphere, we combine architectural venue mastery with digital exhibition management—turning complex multi-hall trade fairs into effortless commercial ecosystems.
+          </p>
+          <p>
+            From initial sector strategy and floor plan zoning to turnkey booth engineering, exhibitor onboarding, and visitor entry pass orchestration, our specialists deliver precision at every touchpoint.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+            <a class="btn" href="events.html">View Scheduled Expos ↗</a>
+            <a class="btn btn-outline-dark" href="contact.html">Speak With Our Team</a>
+          </div>
+        </div>
+
+        <div class="ab-halo-wrap">
+          <div class="ab-halo-ring" aria-hidden="true"></div>
+          <svg class="ab-flight-svg" viewBox="0 0 460 460" aria-hidden="true">
+            <path d="M 35,285 C 120,40 340,40 425,180" fill="none" stroke="rgba(37,99,235,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+            <g>
+              <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto" path="M 35,285 C 120,40 340,40 425,180"/>
+              <path d="M -12,-3 L 10,0 L -12,3 L -8,0 Z" fill="#FF5E2B" stroke="#FFFFFF" stroke-width="1"/>
+              <path d="M -3,-11 L 4,0 L -3,11 L -6,0 Z" fill="#FF5E2B"/>
+            </g>
+          </svg>
+          <div class="ab-halo-circle">
+            <img src="assets/images/hero-aerial-badge.jpg" alt="Monumental international convention complex">
+          </div>
+          <div class="ab-halo-pill">
+            <strong>65+ Countries</strong>
+            <span>Global Exhibition Network</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OUR STORY – HOW IT ALL BEGAN (Interactive Animated Chapter Stage) -->
+    <section class="section section-blush reveal" id="our-story">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">03 · OUR STORY</span>
+            <h2 class="heading-two-tone">How It All <span class="orange">Began</span></h2>
+            <p>Two decades of evolving from regional industrial trade shows into an interactive international exhibition platform.</p>
+          </div>
+        </div>
+
+        <div class="ab-story-interactive">
+          <div class="ab-story-tabs" role="tablist" aria-label="Company story milestones">
+            <button type="button" class="ab-story-tab active" data-story-tab="0">
+              <b>2001</b>
+              <div>
+                <strong>The First Hall</strong>
+                <span>65 founding exhibitors · Regional industrial summit</span>
+              </div>
+              <span>→</span>
+            </button>
+            <button type="button" class="ab-story-tab" data-story-tab="1">
+              <b>2012</b>
+              <div>
+                <strong>Multi-Sector Expansion</strong>
+                <span>Scaled across tech, mobility &amp; architecture halls</span>
+              </div>
+              <span>→</span>
+            </button>
+            <button type="button" class="ab-story-tab" data-story-tab="2">
+              <b>2020</b>
+              <div>
+                <strong>Digital Floor &amp; Pass Tech</strong>
+                <span>Interactive booth maps &amp; QR visitor passes</span>
+              </div>
+              <span>→</span>
+            </button>
+            <button type="button" class="ab-story-tab" data-story-tab="3">
+              <b>2027</b>
+              <div>
+                <strong>Global ExpoSphere</strong>
+                <span>140+ international trade fairs · 65+ countries</span>
+              </div>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="ab-story-stage">
+            <div class="ab-story-pane active" data-story-pane="0">
+              <div class="ab-story-pane-img">
+                <img src="assets/images/expo-floor-booths.jpg" alt="2001 Inaugural ExpoSphere Hall">
+                <span class="ab-story-pane-badge">CHAPTER 01 · 2001</span>
+              </div>
+              <div class="ab-story-pane-body">
+                <h3>Where 65 Founding Brands Shared One Roof</h3>
+                <p>ExpoSphere began with a focused mission: replace fragmented trade halls with well-organized, high-visibility industrial exhibitions where suppliers and buyers could meet effortlessly.</p>
+              </div>
+            </div>
+            <div class="ab-story-pane" data-story-pane="1">
+              <div class="ab-story-pane-img">
+                <img src="assets/images/industry-mobility.jpg" alt="2012 Multi-Sector Expansion">
+                <span class="ab-story-pane-badge">CHAPTER 02 · 2012</span>
+              </div>
+              <div class="ab-story-pane-body">
+                <h3>Expanding Across Six Core Global Industries</h3>
+                <p>Demand from international manufacturers led us to expand into dedicated technology, automotive mobility, healthcare, and architectural design conventions.</p>
+              </div>
+            </div>
+            <div class="ab-story-pane" data-story-pane="2">
+              <div class="ab-story-pane-img">
+                <img src="assets/images/expo-hall-bright.jpg" alt="2020 Digital Floor and Pass Technology">
+                <span class="ab-story-pane-badge">CHAPTER 03 · 2020</span>
+              </div>
+              <div class="ab-story-pane-body">
+                <h3>Introducing Live Floor Plans &amp; Instant Passes</h3>
+                <p>We unified exhibition management online—allowing exhibitors to inspect live booth locations and visitors to book digital QR entry passes in seconds.</p>
+              </div>
+            </div>
+            <div class="ab-story-pane" data-story-pane="3">
+              <div class="ab-story-pane-img">
+                <img src="assets/images/exposphere-hero.png" alt="2027 Global ExpoSphere Network">
+                <span class="ab-story-pane-badge">CHAPTER 04 · 2027</span>
+              </div>
+              <div class="ab-story-pane-body">
+                <h3>140+ Landmark Expos Across 65+ Countries</h3>
+                <p>Today ExpoSphere powers flagship international trade fairs connecting 18,500+ exhibiting brands and over 420,000 industry visitors every season.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. OUR MISSION & VISION (Asymmetric Editorial Contrast Showcase) -->
+    <section class="section reveal" id="mission-vision">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">04 · PURPOSE &amp; DIRECTION</span>
+            <h2 class="heading-two-tone">Guided by <span class="orange">Mission &amp; Vision</span></h2>
+          </div>
+        </div>
+
+        <div class="ab-mv-showcase">
+          <article class="ab-mv-card is-mission">
+            <div class="ab-mv-media">
+              <img src="assets/images/expo-hall-bright.jpg" alt="Sunlit architectural exhibition hall">
+            </div>
+            <div class="ab-mv-content">
+              <div>
+                <div class="ab-mv-head">
+                  <div class="ab-mv-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </div>
+                  <span class="eyebrow" style="margin:0">OUR MISSION</span>
+                </div>
+                <h3>Creating meaningful exhibition experiences.</h3>
+                <p>We engineer well-structured trade fairs, intuitive hall layouts, and responsive exhibitor services so every brand conversation turns into measurable commercial value.</p>
+              </div>
+              <div class="ab-mv-pillars">
+                <span class="ab-mv-pill">✓ 140+ Trade Fairs</span>
+                <span class="ab-mv-pill">✓ Turnkey Stand Delivery</span>
+                <span class="ab-mv-pill">✓ Instant Visitor Passes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ab-mv-card is-vision">
+            <div class="ab-mv-media">
+              <img src="assets/images/exposphere-hero.png" alt="Global trade fair hall connecting industries">
+            </div>
+            <div class="ab-mv-content">
+              <div>
+                <div class="ab-mv-head">
+                  <div class="ab-mv-icon" style="background:rgba(255,94,43,0.22);color:var(--coral-bright)">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </div>
+                  <span class="eyebrow" style="color:var(--coral-bright);margin:0">OUR VISION</span>
+                </div>
+                <h3>Connecting industries and opportunities worldwide.</h3>
+                <p>To serve as the world's premier exhibition bridge—uniting emerging innovators, global manufacturers, and procurement leaders across 65+ countries.</p>
+              </div>
+              <div class="ab-mv-pillars">
+                <span class="ab-mv-pill">✓ 65+ Countries</span>
+                <span class="ab-mv-pill">✓ 24+ Industry Sectors</span>
+                <span class="ab-mv-pill">✓ Global Buyer Bridges</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. WHAT MAKES EXPOSPHERE DIFFERENT (Editorial Numbered Layout) -->
+    <section class="section section-blush reveal" id="why-exposphere">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">05 · THE EXPOSPHERE DIFFERENCE</span>
+            <h2 class="heading-two-tone">Built for <span class="orange">Precision</span> at Scale</h2>
+            <p>Five operational pillars that distinguish an ExpoSphere trade fair from ordinary event management.</p>
+          </div>
+        </div>
+
+        <div class="ab-diff-list">
+          <div class="ab-diff-row">
+            <span class="ab-diff-num">01</span>
+            <h3>Complete event coordination</h3>
+            <p>Single-point command across venue contracting, show programming, freight schedules, and live hall direction.</p>
+            <span class="ab-diff-arrow">→</span>
+          </div>
+          <div class="ab-diff-row">
+            <span class="ab-diff-num">02</span>
+            <h3>Strategic booth planning</h3>
+            <p>Data-backed hall layouts and interactive floor maps engineered to maximize aisle flow and stand visibility.</p>
+            <span class="ab-diff-arrow">→</span>
+          </div>
+          <div class="ab-diff-row">
+            <span class="ab-diff-num">03</span>
+            <h3>Seamless visitor management</h3>
+            <p>Streamlined online entry pass booking, fast-track QR accreditation, and intelligent buyer-to-exhibitor matching.</p>
+            <span class="ab-diff-arrow">→</span>
+          </div>
+          <div class="ab-diff-row">
+            <span class="ab-diff-num">04</span>
+            <h3>Industry-focused experiences</h3>
+            <p>Dedicated vertical pavilions, live technical demonstration zones, and curated leadership keynote theatres.</p>
+            <span class="ab-diff-arrow">→</span>
+          </div>
+          <div class="ab-diff-row">
+            <span class="ab-diff-num">05</span>
+            <h3>Professional event support</h3>
+            <p>On-site exhibitor concierge desks, rigging &amp; AV specialists, and dedicated delegate hospitality teams.</p>
+            <span class="ab-diff-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. OUR IMPACT IN NUMBERS (Redesigned Dark Sapphire Impact Bento) -->
+    <section class="ab-impact-band reveal" id="impact-numbers">
+      <div class="container ab-impact-bento">
+        <div>
+          <span class="eyebrow" style="color:var(--coral-bright)">06 · GLOBAL FOOTPRINT</span>
+          <h2 style="color:#fff">Our impact in <span class="subtopic-orange">numbers.</span></h2>
+          <p style="color:#CBD5E1;max-width:440px">Every exhibition we organize is measured by the global partnerships, packed show floors, and cross-border deals sparked inside our halls.</p>
+          <a class="btn" style="margin-top:10px" href="events.html">Explore Upcoming Expos ↗</a>
+        </div>
+
+        <div class="ab-impact-grid">
+          <div class="ab-impact-card">
+            <strong data-count="140" data-suffix="+">140+</strong>
+            <span>Exhibitions Organized</span>
+            <small>Flagship trade fairs &amp; summits worldwide</small>
+          </div>
+          <div class="ab-impact-card">
+            <strong data-count="18500" data-suffix="+">18,500+</strong>
+            <span>Exhibitors Supported</span>
+            <small>Custom &amp; turnkey brand pavilions delivered</small>
+          </div>
+          <div class="ab-impact-card">
+            <strong data-count="420" data-suffix="K+">420K+</strong>
+            <span>Visitors Welcomed</span>
+            <small>Industry buyers &amp; executive delegates</small>
+          </div>
+          <div class="ab-impact-card">
+            <strong data-count="24" data-suffix="+">24+</strong>
+            <span>Industry Sectors</span>
+            <small>Across 65+ connected global markets</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED GLOBAL HUBS (5 Stepped Showcase Cards + Quick Finder Pill) -->
+    <section class="hubs-section reveal" id="global-hubs">
+      <div class="container">
+        <div class="hubs-head">
+          <span class="eyebrow">GLOBAL EXHIBITION NETWORK</span>
+          <h2 class="heading-two-tone">Your Trusted <span class="subtopic-orange">Exhibition Platform</span></h2>
+          <p>Explore premier international convention venues, filter upcoming shows by sector, and jump straight to live floor allocations.</p>
+        </div>
+
+        <form class="hubs-finder" action="events.html" method="get">
+          <select name="industry" aria-label="Select industry">
+            <option value="">Select Industry</option>
+            <option value="Technology">Technology &amp; AI</option>
+            <option value="Manufacturing">Manufacturing &amp; Robotics</option>
+            <option value="Mobility">Automotive &amp; Mobility</option>
+            <option value="Design">Design &amp; Lifestyle</option>
+          </select>
+          <select name="role" aria-label="Select participation type">
+            <option value="">Participation Role</option>
+            <option value="Exhibitor">Exhibitor Booth</option>
+            <option value="Visitor">Visitor Entry Pass</option>
+            <option value="Sponsor">Event Sponsorship</option>
+          </select>
+          <select name="season" aria-label="Select season">
+            <option value="">Season · 2027</option>
+            <option value="Spring">Mar – May 2027</option>
+            <option value="Summer">Jun – Aug 2027</option>
+          </select>
+          <button class="hubs-finder-btn" type="submit">Find Expos →</button>
+        </form>
+
+        <div class="hubs-arch-grid">
+          <a class="hub-card h-sm" href="events.html">
+            <span class="hub-city-pill">Dubai · Tech</span>
+            <img src="assets/images/industry-tech.jpg" alt="Dubai Technology Expo Pavilion">
+            <span class="hub-card-label">Innovation Pavilion</span>
+          </a>
+          <a class="hub-card h-md" href="events.html">
+            <span class="hub-city-pill">Frankfurt · Industry</span>
+            <img src="assets/images/expo-floor-booths.jpg" alt="Frankfurt Industrial Exhibition Floor">
+            <span class="hub-card-label">Industrial Concourse</span>
+          </a>
+          <a class="hub-card h-lg" href="events.html">
+            <span class="hub-city-pill">Singapore · Flagship</span>
+            <img src="assets/images/exposphere-hero.png" alt="Singapore Flagship Exhibition Hall">
+            <span class="hub-card-label">Grand Convention Hall</span>
+          </a>
+          <a class="hub-card h-md" href="events.html">
+            <span class="hub-city-pill">London · Design</span>
+            <img src="assets/images/expo-hall-bright.jpg" alt="London Design Exhibition Atrium">
+            <span class="hub-card-label">Design &amp; Living Rotunda</span>
+          </a>
+          <a class="hub-card h-sm" href="events.html">
+            <span class="hub-city-pill">Tokyo · Mobility</span>
+            <img src="assets/images/industry-mobility.jpg" alt="Tokyo Automotive and Mobility Showcase">
+            <span class="hub-card-label">Mobility Arena</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY EXHIBIT WITH US (Animated Ascending Trajectory + 6 Hanging Cards) -->
+    <section class="why-curve-section reveal" id="why-exhibit-with-us">
+      <div class="container">
+        <div class="why-curve-intro">
+          <span class="eyebrow">EXPOSPHERE ADVANTAGE</span>
+          <h2>Why Exhibit <span class="subtopic-orange">With Us</span></h2>
+          <p>We combine transparent booth allocation, digital visitor pass booking, and dedicated on-site operations so your brand performs from opening hour to close.</p>
+          <div class="why-curve-btns">
+            <a class="btn" href="exhibitor-registration.html">Register Now →</a>
+            <a class="btn btn-outline-dark" href="visitor-registration.html">Book Visitor Pass →</a>
+          </div>
+        </div>
+
+        <div class="why-curve-stage">
+          <svg class="why-curve-svg" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="expoCurveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0B1F3A"/>
+                <stop offset="48%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#FF5E2B"/>
+              </linearGradient>
+            </defs>
+            <path id="expoTrajectoryPath" class="why-curve-path" d="M 10,195 C 320,200 540,65 1175,26" fill="none" stroke="url(#expoCurveGrad)" stroke-width="3"/>
+            <polygon points="1188,25 1166,17 1171,27 1166,36" fill="#FF5E2B"/>
+            <!-- Animated glowing pulse traveling along the trajectory curve -->
+            <circle r="6" fill="#FF5E2B" stroke="#FFFFFF" stroke-width="2">
+              <animateMotion dur="5.5s" repeatCount="indefinite" path="M 10,195 C 320,200 540,65 1175,26"/>
+            </circle>
+            <g class="why-stem">
+              <line x1="95" y1="194" x2="95" y2="215" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="295" y1="176" x2="295" y2="205" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="495" y1="136" x2="495" y2="170" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="695" y1="90" x2="695" y2="132" stroke="#FF5E2B" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="895" y1="54" x2="895" y2="95" stroke="#FF5E2B" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="1095" y1="32" x2="1095" y2="66" stroke="#FF5E2B" stroke-width="1.6" stroke-dasharray="3 3"/>
+            </g>
+          </svg>
+
+          <div class="why-nodes-grid">
+            <div class="why-node n-1">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
+              </div>
+              <strong>140+ Expos</strong>
+              <span>Flagship industry shows delivered globally</span>
+              <div class="why-node-hover">Tech, manufacturing, mobility &amp; lifestyle expos across 65+ countries.</div>
+            </div>
+            <div class="why-node n-2">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+              </div>
+              <strong>18.5K+ Brands</strong>
+              <span>Verified international exhibitors</span>
+              <div class="why-node-hover">Curated exhibitor directories with vetted suppliers &amp; live showcases.</div>
+            </div>
+            <div class="why-node n-3">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>
+              </div>
+              <strong>Live Floor Maps</strong>
+              <span>Interactive stand &amp; hall allocation</span>
+              <div class="why-node-hover">Real-time aisle sightlines, corner booths, and instant stand holds.</div>
+            </div>
+            <div class="why-node n-4">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19 8v6M22 11h-6"/></svg>
+              </div>
+              <strong>B2B Matchmaking</strong>
+              <span>Curated buyer &amp; seller introductions</span>
+              <div class="why-node-hover">Pre-scheduled 1-on-1 executive meetings inside VIP lounges.</div>
+            </div>
+            <div class="why-node n-5">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>
+              </div>
+              <strong>Instant QR Pass</strong>
+              <span>Fast-track digital visitor accreditation</span>
+              <div class="why-node-hover">Zero-wait hall entry passes for trade visitors &amp; procurement teams.</div>
+            </div>
+            <div class="why-node n-6">
+              <div class="why-node-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <strong>24/7 Floor Desk</strong>
+              <span>Dedicated on-site exhibitor support</span>
+              <div class="why-node-hover">Freight coordination, rigging crews, and live concierge assistance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. THE PEOPLE BEHIND EVERY EXHIBITION -->
+    <section class="section reveal" id="our-team">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">07 · LEADERSHIP &amp; SPECIALISTS</span>
+            <h2 class="heading-two-tone">The People Behind <span class="gold">Every Exhibition</span></h2>
+            <p>Seasoned exhibition directors, venue architects, and exhibitor success specialists committed to flawless show delivery.</p>
+          </div>
+        </div>
+
+        <div class="ab-team-banner">
+          <img src="assets/images/gallery-keynote.jpg" alt="ExpoSphere exhibition leadership and delegates in the convention atrium">
+          <div class="ab-team-caption">
+            <div>
+              <span class="eyebrow" style="color:var(--coral-bright)">ON-THE-FLOOR LEADERSHIP</span>
+              <h3 style="color:#fff;margin:6px 0 0;font-size:24px">Every pavilion inspected before doors open.</h3>
+            </div>
+            <a class="btn" href="contact.html">Meet Our Team ↗</a>
+          </div>
+        </div>
+
+        <div class="ab-team-strip">
+          <div class="ab-member-card">
+            <div class="ab-member-top">
+              <div class="ab-member-avatar">AR</div>
+              <span class="ab-member-dept">Strategy</span>
+            </div>
+            <strong>Ananya Rao</strong>
+            <span class="ab-role">Chief Exhibition Director</span>
+            <p>Leads global show strategy, international venue alliances, and flagship summit programming.</p>
+          </div>
+          <div class="ab-member-card">
+            <div class="ab-member-top">
+              <div class="ab-member-avatar">MK</div>
+              <span class="ab-member-dept">Architecture</span>
+            </div>
+            <strong>Marcus Keller</strong>
+            <span class="ab-role">Head of Floor Architecture</span>
+            <p>Designs multi-hall traffic zoning, island booth allocations, and modular pavilion systems.</p>
+          </div>
+          <div class="ab-member-card">
+            <div class="ab-member-top">
+              <div class="ab-member-avatar">SL</div>
+              <span class="ab-member-dept">Exhibitors</span>
+            </div>
+            <strong>Sofia Lindqvist</strong>
+            <span class="ab-role">Exhibitor Success Lead</span>
+            <p>Guides brands from booth selection and freight scheduling to live show-floor ROI.</p>
+          </div>
+          <div class="ab-member-card">
+            <div class="ab-member-top">
+              <div class="ab-member-avatar">DT</div>
+              <span class="ab-member-dept">Delegates</span>
+            </div>
+            <strong>Devendra Tiwari</strong>
+            <span class="ab-role">Director of Delegate Experience</span>
+            <p>Oversees visitor pass accreditation, buyer matchmaking, and VIP hospitality lounges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. OUR CORE VALUES (4 Staggered Image Cards Inspired by Reference) -->
+    <section class="section section-blush reveal" id="core-values">
+      <div class="container">
+        <div class="section-head" style="justify-content:center;text-align:center">
+          <div>
+            <span class="eyebrow" style="justify-content:center">08 · WHAT WE STAND FOR</span>
+            <h2 class="heading-two-tone">Our Core <span class="orange">Values</span></h2>
+          </div>
+        </div>
+
+        <div class="ab-ref-values-grid">
+          <div class="ab-ref-vcard">
+            <h3 class="ab-ref-vcard-title">We Listen</h3>
+            <div class="ab-ref-vcard-box">
+              <div class="ab-ref-vcard-img">
+                <img src="assets/images/gallery-keynote.jpg" alt="Listening to industry goals">
+              </div>
+              <h4>Customer Commitment</h4>
+              <p>Every exhibition begins with your goals, audience profile, and sector priorities—not a rigid template.</p>
+            </div>
+          </div>
+
+          <div class="ab-ref-vcard stagger-down">
+            <h3 class="ab-ref-vcard-title">We Design</h3>
+            <div class="ab-ref-vcard-box">
+              <div class="ab-ref-vcard-img">
+                <img src="assets/images/hero-booth-showcase.jpg" alt="Custom modular pavilion architecture">
+              </div>
+              <h4>Tailored Architecture</h4>
+              <p>Thoughtful hall layouts, interactive floor plans, and custom booths crafted for maximum stand impact.</p>
+            </div>
+          </div>
+
+          <div class="ab-ref-vcard">
+            <h3 class="ab-ref-vcard-title">We Handle It All</h3>
+            <div class="ab-ref-vcard-box">
+              <div class="ab-ref-vcard-img">
+                <img src="assets/images/expo-floor-booths.jpg" alt="Full exhibition logistics and management">
+              </div>
+              <h4>Operational Excellence</h4>
+              <p>From freight scheduling and rigging to digital visitor entry passes, our team manages every detail.</p>
+            </div>
+          </div>
+
+          <div class="ab-ref-vcard stagger-down">
+            <h3 class="ab-ref-vcard-title">You Exhibit &amp; Grow</h3>
+            <div class="ab-ref-vcard-box">
+              <div class="ab-ref-vcard-img">
+                <img src="assets/images/expo-hall-bright.jpg" alt="Live trade fair networking and growth">
+              </div>
+              <h4>Transparent Partnership</h4>
+              <p>Walk onto the show floor ready to connect while our 24/7 support desk handles operations behind the scenes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. OUR EXHIBITION JOURNEY IN ACTION (Polaroid Strip + 3 Editorial Highlight Cards) -->
+    <section class="section reveal" id="journey-action">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">09 · IN ACTION</span>
+            <h2 class="heading-two-tone">Our Exhibition Journey <span class="orange">in Action</span></h2>
+            <p>Highlights from past ExpoSphere editions—from bustling opening mornings and architectural setups to executive summit dialogues.</p>
+          </div>
+          <a class="btn" href="gallery.html">View Full Gallery ↗</a>
+        </div>
+
+        <div class="ab-polaroid-strip" aria-label="Exhibition highlights polaroid strip">
+          <div class="ab-polaroid"><img src="assets/images/exposphere-hero.png" alt="Opening morning hall"><span>Opening Day</span></div>
+          <div class="ab-polaroid"><img src="assets/images/expo-hall-bright.jpg" alt="Sunlit pavilions"><span>Grand Atrium</span></div>
+          <div class="ab-polaroid"><img src="assets/images/expo-floor-booths.jpg" alt="Show floor aisles"><span>Exhibitor Aisles</span></div>
+          <div class="ab-polaroid"><img src="assets/images/gallery-keynote.jpg" alt="Keynote lounge"><span>VIP Networking</span></div>
+          <div class="ab-polaroid"><img src="assets/images/industry-mobility.jpg" alt="Mobility showcase"><span>Product Reveal</span></div>
+          <div class="ab-polaroid"><img src="assets/images/industry-tech.jpg" alt="Tech pavilion"><span>Tech Summit</span></div>
+        </div>
+
+        <div class="ab-journal-grid">
+          <a class="ab-journal-card" href="gallery.html">
+            <img src="assets/images/expo-floor-booths.jpg" alt="Exhibition setups and floor delivery">
+            <div class="ab-journal-footer">
+              <span class="ab-journal-tag">Show Floor Insights</span>
+              <h4>How Bespoke Floor Design Boosts Exhibitor Footfall</h4>
+              <span class="ab-journal-link">View Gallery ↗</span>
+            </div>
+          </a>
+          <a class="ab-journal-card" href="gallery.html">
+            <img src="assets/images/expo-hall-bright.jpg" alt="International convention architecture">
+            <div class="ab-journal-footer">
+              <span class="ab-journal-tag">Global Summits</span>
+              <h4>Inside Our 65-Country International Pavilion Network</h4>
+              <span class="ab-journal-link">View Gallery ↗</span>
+            </div>
+          </a>
+          <a class="ab-journal-card" href="gallery.html">
+            <img src="assets/images/gallery-keynote.jpg" alt="Buyer seller executive dialogues">
+            <div class="ab-journal-footer">
+              <span class="ab-journal-tag">Networking Highlights</span>
+              <h4>Turning Trade Fair Conversations Into Long-Term Deals</h4>
+              <span class="ab-journal-link">View Gallery ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. LET'S PLAN YOUR NEXT EXHIBITION (Executive Split Callback CTA) -->
+    <section class="section section-blush reveal" id="plan-exhibition-cta">
+      <div class="container">
+        <div class="ab-plan-cta">
+          <div class="ab-plan-inner">
+            <span class="eyebrow" style="color:var(--coral-bright)">10 · WORK WITH EXPOSPHERE</span>
+            <h2>Let Us Plan Your <span class="subtopic-orange">Next Exhibition</span></h2>
+            <p>Leave your details for a quick call-back from our exhibition directors, or jump directly to exhibitor, sponsorship, or visitor pass booking.</p>
+
+            <form class="ab-plan-form" data-demo-form data-success-message="Thank you! Our exhibition planning director will contact you shortly.">
+              <input name="name" type="text" placeholder="Enter your name" required>
+              <input name="contact" type="text" placeholder="Work email or phone" required>
+              <button class="btn" style="padding:13px 22px;white-space:nowrap" type="submit">Request Call Back ↗</button>
+              <div class="success" role="status" style="grid-column:1/-1;margin-top:6px"></div>
+            </form>
+
+            <div class="ab-plan-links">
+              <a href="exhibitor-registration.html">Become an Exhibitor ↗</a>
+              <a href="sponsorship.html">Partner With Us ↗</a>
+              <a href="contact.html">Contact Our Team ↗</a>
+            </div>
+          </div>
+
+          <div class="ab-plan-visual">
+            <img src="assets/images/expo-hall-bright.jpg" alt="Sunlit ExpoSphere exhibition hall">
+            <div class="ab-plan-visual-meta">
+              <div>
+                <strong>24-Hour Organizer Concierge</strong>
+                <span>Floor Planning · Custom Booths · Visitor Passes</span>
+              </div>
+              <a class="btn" style="padding:9px 14px;font-size:11.5px;white-space:nowrap" href="floor-plan.html">Floor Plan ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+            <span><strong style="color:white">ExpoSphere</strong><small>CONNECT &middot; EXHIBIT &middot; GROW</small></span>
+          </a>
+          <p style="margin-top:16px;max-width:270px">Creating meaningful spaces where global industries meet, exhibit, collaborate, and move business forward.</p>
+          <div class="footer-socials" aria-label="ExpoSphere social media">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94C6.07 19.2 12 19.2 12 19.2s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1L10 15.1z"/></svg></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="events.html">Events</a>
+          <a href="floor-plan.html">Floor Plan</a>
+          <a href="sponsorship.html">Sponsorship</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="faq.html">FAQs</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="exhibitor-registration.html">Become an Exhibitor</a>
+          <a href="visitor-registration.html">Book Visitor Pass</a>
+          <a href="my-bookings.html">My Bookings</a>
+        </div>
+        <div>
+          <h4>Get in Touch</h4>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="mailto:hello@exposphere.example">hello@exposphere.example</a>
+          <a href="contact.html#ct-location">Chennai, Tamil Nadu, India</a>
+          <span class="footer-hours">Mon&ndash;Sat &middot; 9:00 AM &ndash; 6:00 PM IST</span>
+          <a href="contact.html">Contact Our Team &rarr;</a>
+        </div>
+      </div>
+      <div class="copyright">&copy; <span id="year"></span> ExpoSphere. International Trade Fair &amp; Exhibition Management Platform.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/about-orbit.js"></script>
+</body>
+</html>

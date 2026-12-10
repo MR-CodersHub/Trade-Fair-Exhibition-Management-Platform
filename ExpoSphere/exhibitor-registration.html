@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Register your company as an ExpoSphere exhibitor, submit business details and requirements, then select your exhibition booth on the floor plan.">
+  <title>Exhibitor Registration | ExpoSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+        <span>
+          <strong>ExpoSphere</strong>
+          <small>CONNECT &middot; EXHIBIT &middot; GROW</small>
+        </span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="events.html">Events</a>
+        <a href="floor-plan.html">Floor Plan</a>
+        <a href="sponsorship.html">Sponsorship</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">&#9790;</button>
+        <div class="profile-wrap">
+          <button class="profile-btn" id="profileToggle" aria-label="User menu"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg></button>
+          <div class="profile-menu" id="profileMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="exhibitor-registration.html">Exhibitor Registration</a>
+            <a href="visitor-registration.html">Visitor Registration</a>
+            <a href="my-bookings.html">My Bookings</a>
+          </div>
+        </div>
+        <a class="btn" href="events.html">Explore Events &#8599;</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="events.html">Events</a>
+      <a href="floor-plan.html">Floor Plan</a>
+      <a href="sponsorship.html">Sponsorship</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="exhibitor-registration.html">Exhibitor Registration</a>
+      <a href="visitor-registration.html">Visitor Registration</a>
+      <a href="login.html">Login / Bookings</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Connectivity Stepper -->
+    <section class="page-hero reg-hero-dark" id="exh-hero-sec">
+      <div class="container">
+        <div class="breadcrumbs">EXPOSPHERE / EXHIBITOR REGISTRATION</div>
+        <div class="reg-hero-top">
+          <div>
+            <span class="eyebrow" style="color:#7DD3FC">EXHIBITOR APPLICATION &amp; BOOTH WORKFLOW</span>
+            <h1 style="max-width:740px;color:#fff" id="exhHeroTitle">Register Your Business to <span class="subtopic-orange">Exhibit.</span></h1>
+            <p style="color:rgba(226,232,240,0.85)" id="exhHeroSub">Complete your company profile below, then choose your exact exhibition booth and setup slot on our Floor Plan.</p>
+          </div>
+          <aside class="reg-active-event" id="exhSelectedHeroCard" aria-label="Currently Selected Exhibition">
+            <span class="eyebrow" style="color:var(--coral-bright)">SELECTED EXHIBITION</span>
+            <h3 id="exhHeroEvName">Industry Forward Expo</h3>
+            <p id="exhHeroEvMeta">18 &ndash; 20 March 2027 &middot; Manufacturing</p>
+            <a class="text-link" style="color:#7DD3FC" href="#exhEventSelect">Change Event &darr;</a>
+          </aside>
+        </div>
+
+        <div class="reg-flow-steps" aria-label="Exhibitor booking workflow">
+          <div class="reg-step-pill is-done"><b>1</b><span>Event Selected</span></div>
+          <div class="reg-step-pill is-active" id="exhFlowStep2"><b>2</b><span>Exhibitor Registration</span></div>
+          <div class="reg-step-pill" id="exhFlowStep3"><b>3</b><span>Select Booth &amp; Slot</span></div>
+          <div class="reg-step-pill" id="exhFlowStep4"><b>4</b><span>Summarize &amp; My Bookings</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="exh-form-sec">
+      <div class="container">
+        <!-- Focused Step 4 Summary & Confirmation Panel (Center-Stage after Floor Plan selection) -->
+        <div class="reg-focused-summary" id="exhFocusedSummary" hidden>
+          <div class="reg-fs-head">
+            <div>
+              <span class="eyebrow" style="color:#38bdf8">STEP 4 OF 4 &middot; BOOKING SUMMARY &amp; SLOT CONFIRMATION</span>
+              <h2>Review &amp; Confirm Your Exhibition Stand</h2>
+              <p>Verify your selected exhibition, company registration, floor plan booth, and move-in setup slot before saving to My Bookings.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="exhToggleEditBtn">&larr; Edit Company Info</button>
+          </div>
+
+          <div class="reg-fs-grid">
+            <div class="reg-fs-box">
+              <small>EXHIBITION &amp; VENUE</small>
+              <strong id="fsEvent">Global Harvest &amp; AgriTech</strong>
+              <span id="fsDates">19 &ndash; 21 August 2027 &middot; Agriculture</span>
+            </div>
+            <div class="reg-fs-box">
+              <small>EXHIBITOR COMPANY</small>
+              <strong id="fsCompany">Verdant Harvest AgriTech Ltd.</strong>
+              <span id="fsContact">Arjun Krishnan &middot; exhibitor@exposphere.example</span>
+            </div>
+            <div class="reg-fs-box">
+              <small>RESERVED FLOOR BOOTH</small>
+              <strong id="fsBooth" style="color:var(--coral-bright)">Booth A-04</strong>
+              <span id="fsType">1x Corner Booth (24 sqm)</span>
+            </div>
+            <div class="reg-fs-box">
+              <small>SETUP SLOT &amp; TOTAL RATE</small>
+              <select id="exhSlotSelect" class="fp-slot-select" aria-label="Move-in setup slot" style="margin:4px 0 6px">
+                <option value="Morning Setup (08:00 AM - 12:00 PM)">Morning Setup (08:00 AM &ndash; 12:00 PM)</option>
+                <option value="Afternoon Setup (12:00 PM - 05:00 PM)">Afternoon Setup (12:00 PM &ndash; 05:00 PM)</option>
+                <option value="Priority Eve Setup (Day Before Opening)">Priority Eve Setup (Day Before Opening)</option>
+              </select>
+              <span id="fsAmount" style="color:#38bdf8;font-weight:800;font-size:15px">$4,200 &middot; Status: Ready to Confirm</span>
+            </div>
+          </div>
+
+          <div class="reg-fs-actions">
+            <button type="button" class="btn" id="exhFinalConfirmBtn">Confirm Booking &amp; Save to My Bookings &rarr;</button>
+            <a class="btn btn-outline" id="fsChangeBoothBtn" href="floor-plan.html#fp-interactive">Change Booth on Floor Plan</a>
+          </div>
+          <div class="success" id="exhFinalMsg" role="status" style="margin-top:16px"></div>
+        </div>
+
+        <div class="reg-switcher" id="exhSwitcherBar">
+          <div>
+            <strong style="display:block;font-family:Manrope,sans-serif;font-size:15px">Exhibitor Company Registration (Demo Pre-Filled)</strong>
+            <span style="font-size:12.5px;color:var(--muted)" id="exhContextBanner">Sample exhibitor details are pre-filled so you can test the full Exhibition &rarr; Floor Plan &rarr; Booth Reservation flow quickly, or edit any field below.</span>
+          </div>
+          <div class="reg-switcher-links">
+            <button type="button" class="btn btn-outline-dark" id="exhClearDemoBtn" style="padding:10px 14px;font-size:12px">Clear Demo Fields</button>
+            <a class="btn btn-outline-dark" style="padding:10px 16px;font-size:12px" href="visitor-registration.html">Visitor Registration &rarr;</a>
+          </div>
+        </div>
+
+        <div class="reg-layout">
+          <!-- LEFT: 5-Section Structured Exhibitor Application -->
+          <form class="reg-multi-form" id="exhibitorRegForm" novalidate>
+            <!-- Section 1: Company Information -->
+            <fieldset class="reg-section-card">
+              <legend class="reg-sec-head">
+                <span class="eyebrow">SECTION 01 &middot; COMPANY INFORMATION</span>
+                <h3>Company &amp; Business Profile</h3>
+              </legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="exhCompanyName">Company / Business Name *</label>
+                  <input id="exhCompanyName" name="companyName" type="text" placeholder="e.g. KronoBotics Precision GmbH" required>
+                </div>
+                <div class="field">
+                  <label for="exhRegNumber">Company Registration Number</label>
+                  <input id="exhRegNumber" name="regNumber" type="text" placeholder="e.g. CIN / GST / VAT ID">
+                </div>
+                <div class="field">
+                  <label for="exhIndustry">Business Category / Industry</label>
+                  <select id="exhIndustry" name="industry">
+                    <option value="">Select industry sector</option>
+                    <option value="Manufacturing">Manufacturing &amp; Robotics</option>
+                    <option value="Technology">Technology &amp; Enterprise AI</option>
+                    <option value="Mobility">EV &amp; Smart Mobility</option>
+                    <option value="Healthcare">MedTech &amp; Healthcare</option>
+                    <option value="Agriculture">Food &amp; AgriTech</option>
+                    <option value="Construction">Construction &amp; Infrastructure</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exhWebsite">Company Website</label>
+                  <input id="exhWebsite" name="website" type="url" placeholder="https://yourcompany.com">
+                </div>
+                <div class="field full">
+                  <label for="exhAddress">Company Address</label>
+                  <input id="exhAddress" name="address" type="text" placeholder="Street address, industrial park, or suite">
+                </div>
+                <div class="field">
+                  <label for="exhCountry">Country</label>
+                  <input id="exhCountry" name="country" type="text" placeholder="e.g. India / Singapore / Germany">
+                </div>
+                <div class="field">
+                  <label for="exhState">State / Region</label>
+                  <input id="exhState" name="state" type="text" placeholder="e.g. Tamil Nadu">
+                </div>
+                <div class="field">
+                  <label for="exhCity">City</label>
+                  <input id="exhCity" name="city" type="text" placeholder="e.g. Chennai">
+                </div>
+                <div class="field full">
+                  <label for="exhDesc">Company Description</label>
+                  <textarea id="exhDesc" name="description" rows="2" placeholder="Optional brief overview of your brand and showcase goals..."></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Section 2: Authorized Contact Person -->
+            <fieldset class="reg-section-card">
+              <legend class="reg-sec-head">
+                <span class="eyebrow">SECTION 02 &middot; AUTHORIZED CONTACT PERSON</span>
+                <h3>Primary Representative Details</h3>
+              </legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="exhContactName">Contact Person Name</label>
+                  <input id="exhContactName" name="contactName" type="text" placeholder="Full name">
+                </div>
+                <div class="field">
+                  <label for="exhDesignation">Designation</label>
+                  <input id="exhDesignation" name="designation" type="text" placeholder="e.g. Head of Marketing / Director">
+                </div>
+                <div class="field">
+                  <label for="exhEmail">Email Address *</label>
+                  <input id="exhEmail" name="email" type="email" placeholder="contact@company.com" required>
+                </div>
+                <div class="field">
+                  <label for="exhMobile">Mobile Number</label>
+                  <input id="exhMobile" name="mobile" type="tel" placeholder="+91 98765 43210">
+                </div>
+                <div class="field">
+                  <label for="exhAltMobile">Alternate Contact Number</label>
+                  <input id="exhAltMobile" name="altMobile" type="tel" placeholder="Optional direct / desk number">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Section 3: Exhibition Details (Auto-filled from Events & Floor Plan) -->
+            <fieldset class="reg-section-card">
+              <legend class="reg-sec-head">
+                <span class="eyebrow">SECTION 03 &middot; EXHIBITION DETAILS</span>
+                <h3>Event &amp; Stand Specifications</h3>
+              </legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="exhEventSelect">Selected Exhibition *</label>
+                  <select id="exhEventSelect" name="event" required>
+                    <option value="industry-forward">Industry Forward Expo (Singapore)</option>
+                    <option value="futuretech-showcase">FutureTech Showcase (Dubai)</option>
+                    <option value="global-mobility">Global Mobility Forum (Munich)</option>
+                    <option value="medtech-wellness">MedTech &amp; Wellness Expo (London)</option>
+                    <option value="global-agritech">Global Harvest &amp; AgriTech (Amsterdam)</option>
+                    <option value="urban-build">Built Environment &amp; Infra Expo (Frankfurt)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exhEventDate">Exhibition Date</label>
+                  <input id="exhEventDate" name="eventDate" type="text" readonly>
+                </div>
+                <div class="field">
+                  <label for="exhEventCat">Exhibition Category</label>
+                  <input id="exhEventCat" name="eventCat" type="text" readonly>
+                </div>
+                <div class="field">
+                  <label for="exhBoothCode">Floor Plan Booth ID (if selected)</label>
+                  <input id="exhBoothCode" name="boothCode" type="text" placeholder="Assigned on Floor Plan step">
+                </div>
+                <div class="field">
+                  <label for="exhBoothType">Booth Type *</label>
+                  <select id="exhBoothType" name="boothType" required>
+                    <option value="Standard">Standard Booth (3m &times; 3m &middot; $2,400)</option>
+                    <option value="Premium">Premium Corner Booth (6m &times; 4m &middot; $4,200)</option>
+                    <option value="Island">Island Pavilion (8m &times; 6m &middot; $6,800)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exhBoothSize">Required Booth Size *</label>
+                  <select id="exhBoothSize" name="boothSize" required>
+                    <option value="9 sqm (3m x 3m)">9 sqm (3m &times; 3m)</option>
+                    <option value="18 sqm (6m x 3m)">18 sqm (6m &times; 3m)</option>
+                    <option value="24 sqm (6m x 4m)">24 sqm (6m &times; 4m)</option>
+                    <option value="48+ sqm Custom Island">48+ sqm Custom Island</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exhBoothCount">Number of Booths *</label>
+                  <input id="exhBoothCount" name="boothCount" type="number" min="1" max="6" value="1" required>
+                </div>
+                <div class="field full">
+                  <label for="exhSpecialReq">Special Requirements</label>
+                  <input id="exhSpecialReq" name="specialReq" type="text" placeholder="e.g. Heavy crane dock access, corner visibility, AV rigging">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Section 4: Documents -->
+            <fieldset class="reg-section-card">
+              <legend class="reg-sec-head">
+                <span class="eyebrow">SECTION 04 &middot; DOCUMENTS</span>
+                <h3>Brand Assets &amp; Verification</h3>
+              </legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="exhDocLogo">Company Logo (PNG / SVG / JPG)</label>
+                  <input id="exhDocLogo" name="docLogo" type="file" accept=".png,.jpg,.jpeg,.svg" class="reg-file-input">
+                </div>
+                <div class="field">
+                  <label for="exhDocBrochure">Company Profile / Brochure (PDF)</label>
+                  <input id="exhDocBrochure" name="docBrochure" type="file" accept=".pdf" class="reg-file-input">
+                </div>
+                <div class="field full">
+                  <label for="exhDocCert">Business Registration Certificate (Optional)</label>
+                  <input id="exhDocCert" name="docCert" type="file" accept=".pdf,.png,.jpg" class="reg-file-input">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Section 5: Additional Requirements -->
+            <fieldset class="reg-section-card">
+              <legend class="reg-sec-head">
+                <span class="eyebrow">SECTION 05 &middot; ADDITIONAL REQUIREMENTS</span>
+                <h3>Floor Utilities &amp; Showcase Planning</h3>
+              </legend>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="exhProducts">Products / Services to Display</label>
+                  <textarea id="exhProducts" name="products" rows="2" placeholder="Optional equipment, prototypes, or services featured at your booth..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="exhElectricity">Electricity Requirements</label>
+                  <select id="exhElectricity" name="electricity">
+                    <option value="Standard 2kW Single Phase">Standard 2kW Single Phase</option>
+                    <option value="5kW Demo Power Drop">5kW Demo Power Drop</option>
+                    <option value="15kW Three-Phase Heavy Load">15kW Three-Phase Heavy Load</option>
+                    <option value="Raw Space (Custom Grid)">Raw Space (Custom Grid)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="exhFurniture">Furniture Requirements</label>
+                  <select id="exhFurniture" name="furniture">
+                    <option value="Standard Counter + 2 Chairs">Standard Counter + 2 Chairs</option>
+                    <option value="Executive Meeting Table + 4 Chairs">Executive Meeting Table + 4 Chairs</option>
+                    <option value="VIP Lounge Seating Package">VIP Lounge Seating Package</option>
+                    <option value="None (Custom Buildout)">None (Custom Buildout)</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="exhNotes">Additional Notes</label>
+                  <textarea id="exhNotes" name="notes" rows="2" placeholder="Any setup schedule notes or freight arrival preferences..."></textarea>
+                </div>
+              </div>
+
+              <div class="reg-form-actions">
+                <button type="submit" class="btn" id="exhSubmitBtn">Save &amp; Select Booth on Floor Plan &rarr;</button>
+                <button type="button" class="btn btn-outline-dark" id="exhConfirmNowBtn">Confirm Booking Summary Now</button>
+              </div>
+              <div class="success" id="exhFormMsg" role="status"></div>
+            </fieldset>
+          </form>
+
+          <!-- RIGHT: Live Connected Booking Summary & My Bookings -->
+          <aside class="reg-sidebar">
+            <div class="reg-summary-card" id="exhBookingSummary">
+              <div class="reg-summary-head">
+                <span class="eyebrow" style="color:#38bdf8">LIVE BOOKING SUMMARY</span>
+                <h3>Exhibitor Space Estimate</h3>
+              </div>
+
+              <div class="reg-summary-rows">
+                <div><span>Exhibition</span><strong id="sumEvent">Industry Forward Expo</strong></div>
+                <div><span>Dates</span><strong id="sumDates">18 &ndash; 20 March 2027</strong></div>
+                <div><span>Company</span><strong id="sumCompany">Pending entry</strong></div>
+                <div><span>Booth Allocation</span><strong id="sumBooth">Select on Floor Plan</strong></div>
+                <div><span>Booth Type</span><strong id="sumType">Standard (3m &times; 3m)</strong></div>
+                <div><span>Estimated Amount</span><strong id="sumAmount" style="color:#FF8258">$2,400</strong></div>
+                <div><span>Booking Status</span><strong id="sumStatus">Draft Registration</strong></div>
+              </div>
+
+              <div class="reg-summary-actions">
+                <a class="btn" id="sumPickBoothBtn" href="floor-plan.html#fp-interactive">Choose Booth on Floor Plan &rarr;</a>
+                <a class="btn btn-outline" id="sumEventBackBtn" href="event-details.html?event=industry-forward">Back to Event Details</a>
+              </div>
+            </div>
+
+            <!-- My Bookings Local History -->
+            <div class="reg-my-bookings" id="exhMyBookings">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span class="eyebrow">MY BOOKINGS</span>
+                <a class="text-link" style="font-size:12px" href="my-bookings.html">View All &rarr;</a>
+              </div>
+              <div id="exhBookingsList" class="reg-bookings-list">
+                <p class="reg-empty-note">Complete your registration and confirm a booth to view your reservation card here.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.88"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="6" ry="13.5" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-24 20 20)" stroke="#FF6B3D" stroke-width="2.1"/><circle cx="33.5" cy="13.8" r="2.6" fill="#FF8258"/></svg></span>
+            <span><strong style="color:white">ExpoSphere</strong><small>CONNECT &middot; EXHIBIT &middot; GROW</small></span>
+          </a>
+          <p style="margin-top:16px;max-width:270px">Creating meaningful spaces where global industries meet, exhibit, collaborate, and move business forward.</p>
+          <div class="footer-socials" aria-label="ExpoSphere social media">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94C6.07 19.2 12 19.2 12 19.2s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1L10 15.1z"/></svg></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="events.html">Events</a>
+          <a href="floor-plan.html">Floor Plan</a>
+          <a href="sponsorship.html">Sponsorship</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="faq.html">FAQs</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="exhibitor-registration.html">Become an Exhibitor</a>
+          <a href="visitor-registration.html">Book Visitor Pass</a>
+          <a href="my-bookings.html">My Bookings</a>
+        </div>
+        <div>
+          <h4>Get in Touch</h4>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="mailto:hello@exposphere.example">hello@exposphere.example</a>
+          <a href="contact.html#ct-location">Chennai, Tamil Nadu, India</a>
+          <span class="footer-hours">Mon&ndash;Sat &middot; 9:00 AM &ndash; 6:00 PM IST</span>
+          <a href="contact.html">Contact Our Team &rarr;</a>
+        </div>
+      </div>
+      <div class="copyright">&copy; <span id="year"></span> ExpoSphere. International Trade Fair &amp; Exhibition Management Platform.</div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
