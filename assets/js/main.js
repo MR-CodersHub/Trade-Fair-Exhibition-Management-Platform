@@ -1876,7 +1876,7 @@ if (year) year.textContent = new Date().getFullYear();
   };
 
   // Synchronous pre-hide for below-the-fold sections & items so scrolling never flashes unstyled states
-  const HERO_SEL = '.home-orbital-hero, .hero-ref, .ed-hero, .page-hero, .gl-hero, .auth-split';
+  const HERO_SEL = '.home-orbital-hero, .hero-ref, .ed-hero, .page-hero, .gl-pano-hero, .auth-split';
   const ITEM_SEL = [
     '.section-head', '.panoramic-head', '.fp-center-head', '.ab-impact-head',
     '.ev-flagship-editorial', '.ev-ticket-shell', '.reg-focused-summary', '.reg-switcher',
@@ -1911,6 +1911,96 @@ if (year) year.textContent = new Date().getFullYear();
 
   const sections = $$('main > section, body > section, footer.footer');
   const vh = window.innerHeight || 800;
+
+  // Immediate 0ms one-by-one Hero Choreography Engine (runs synchronously on load, never waits on network)
+  const springFallback = buildSpringFallback();
+  const hero = $(HERO_SEL);
+  if (hero) {
+    hero.classList.add('is-visible');
+
+    // Ordered one-by-one sequence from top-left reading flow -> buttons -> cards/panels
+    const heroSequenceSelectors = [
+      '.home-hero-pill, .hero-ref-eyebrow, .gl-pano-kicker, .breadcrumbs, .eyebrow, .auth-gold-kicker, .reg-flow-steps, .auth-visual-top, .auth-panel-top',
+      '.home-hero-copy > h1, .hero-ref-copy > h1, .gl-pano-title, .ed-hero h1, .page-hero h1, .auth-visual-copy > h2, .auth-header h1',
+      '.home-hero-copy > p, .hero-ref-copy > p, .gl-pano-sub, .ed-hero p, .page-hero p, .auth-visual-copy > p, .auth-header p',
+      '.faq-search-bar, .hero-ref-actions > *, .gl-pano-actions > *, .cta-actions > *, .reg-hero-cta > *',
+      '.home-feat-item, .sp-stat-pill, .ed-hero-stat, .hero-spotlight-card, .hero-pillar, .hero-learn-bar, .trio-card, .ed-poster-card, .mb-kpi, .gl-pano-slice, .auth-role-tabs, .auth-field, .auth-meta-row, .auth-panel .btn, .auth-divider, .auth-oauth-btn, .auth-footer'
+    ];
+
+    const seen = new Set();
+    const heroQueue = [];
+    heroSequenceSelectors.forEach((sel) => {
+      $$(sel, hero).forEach((el) => {
+        if (!el || el.hidden || seen.has(el)) return;
+        seen.add(el);
+        heroQueue.push(el);
+      });
+    });
+
+    // Synchronously prepare initial state before compositor paint so every item animates visibly one-by-one
+    heroQueue.forEach((el) => {
+      el.dataset.fmHeroItem = '1';
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      if (el.classList.contains('gl-pano-slice')) {
+        const idx = [...el.parentElement.children].indexOf(el);
+        const rot = idx === 0 ? 'rotateY(7deg)' : idx === 3 ? 'rotateY(-7deg)' : 'rotateY(0deg)';
+        el.style.transform = `perspective(1100px) ${rot} translate3d(0, 38px, 0) scale(0.92)`;
+      } else {
+        el.style.transform = 'translate3d(0, 26px, 0) scale(0.965)';
+      }
+    });
+
+    // Launch crisp sequential spring reveal on the very next animation frame
+    requestAnimationFrame(() => {
+      let textOrder = 0;
+      let cardOrder = 0;
+      const nonCardCount = heroQueue.filter(
+        (item) => !item.matches('.gl-pano-slice, .home-feat-item, .sp-stat-pill, .ed-hero-stat, .hero-spotlight-card, .hero-pillar, .trio-card, .ed-poster-card, .mb-kpi')
+      ).length;
+      const cardBaseDelay = Math.min(0.48, Math.max(0.28, nonCardCount * 0.095));
+
+      heroQueue.forEach((el) => {
+        const isCard = el.matches('.gl-pano-slice, .home-feat-item, .sp-stat-pill, .ed-hero-stat, .hero-spotlight-card, .hero-pillar, .trio-card, .ed-poster-card, .mb-kpi');
+        const delaySec = isCard
+          ? cardBaseDelay + cardOrder++ * 0.105
+          : textOrder++ * 0.105;
+        const clampedDelay = Math.min(delaySec, 1.15);
+
+        let endTransform = 'translate3d(0px, 0px, 0px) scale(1)';
+        const startTransform = el.style.transform || 'translate3d(0px, 26px, 0px) scale(0.965)';
+        if (el.classList.contains('gl-pano-slice')) {
+          const sliceIdx = [...el.parentElement.children].indexOf(el);
+          const rot = sliceIdx === 0 ? 'rotateY(7deg)' : sliceIdx === 3 ? 'rotateY(-7deg)' : 'rotateY(0deg)';
+          endTransform = `perspective(1100px) ${rot} translate3d(0px, 0px, 0px) scale(1)`;
+        }
+
+        const ctrl = springFallback.animate(
+          el,
+          { opacity: [0, 1], transform: [startTransform, endTransform] },
+          { type: 'spring', duration: 0.68, delay: clampedDelay }
+        );
+        ctrl.finished.then(() => {
+          el.style.transition = '';
+          el.style.opacity = '';
+          el.style.transform = '';
+          delete el.dataset.fmHeroItem;
+        }).catch(() => {});
+      });
+    });
+
+    // Hero failsafe in case tab was backgrounded
+    setTimeout(() => {
+      heroQueue.forEach((el) => {
+        if (el.dataset.fmHeroItem) {
+          el.style.transition = '';
+          el.style.opacity = '';
+          el.style.transform = '';
+          delete el.dataset.fmHeroItem;
+        }
+      });
+    }, 1800);
+  }
 
   // Arm non-hero below-the-fold sections cleanly right away
   sections.forEach((sec) => {
@@ -1992,24 +2082,9 @@ if (year) year.textContent = new Date().getFullYear();
       }
     };
 
-    // 2. Above-the-fold Hero Section Immediate Framer Motion Choreography (All 15 Pages)
-    const hero = $(HERO_SEL);
+    // 2. Hero Scroll Parallax Backdrop (Entrance already ran synchronously one-by-one at t=0ms)
     if (hero) {
-      hero.classList.add('is-visible');
-      const heroCopyTargets = $$(
-        '.home-hero-pill, .breadcrumbs, .eyebrow, .auth-gold-kicker, .reg-flow-steps, .auth-visual-top, .home-hero-copy > h1, .hero-ref-copy > h1, .ed-hero h1, .page-hero h1, .gl-hero h1, .auth-visual-copy > h2, .auth-header > *, .home-hero-copy > p, .hero-ref-copy > p, .ed-hero p, .page-hero p, .gl-hero p, .auth-visual-copy > p, .faq-search-bar, .hero-ref-actions, .cta-actions',
-        hero
-      );
-      const heroCards = $$(
-        '.home-feat-item, .sp-stat-pill, .ed-hero-stat, .pillar-card, .trio-card, .spotlight-card, .mb-kpi, .gl-hero-card, .auth-card, .auth-field, .auth-role-tabs, .auth-meta-row, .auth-footer',
-        hero
-      );
-
-      springIn(heroCopyTargets, 'translate3d(0px, 22px, 0px) scale(0.985)', stagger(0.055), { opacity: [0.15, 1] });
-      springIn(heroCards, 'translate3d(0px, 24px, 0px) scale(0.96)', stagger(0.05, { startDelay: 0.12 }), { opacity: [0.12, 1] });
-
-      // Subtle scroll parallax on hero backdrops
-      const heroBackdrop = $('.hero-top-bg, .ed-hero-bg, .gl-hero-backdrop, .home-hero-cosmos', hero);
+      const heroBackdrop = $('.hero-top-bg, .ed-hero-bg, .home-hero-cosmos', hero);
       if (heroBackdrop) {
         scroll((info) => {
           const p = typeof info === 'number' ? info : (info?.y?.progress ?? 0);
@@ -2133,7 +2208,7 @@ if (year) year.textContent = new Date().getFullYear();
   // Load real Framer Motion DOM engine (motion@12 ESM) with fast fallback guarantee
   const loadMotionWithFallback = async () => {
     const canFetchESM = location.protocol === 'http:' || location.protocol === 'https:';
-    if (!canFetchESM) return buildSpringFallback();
+    if (!canFetchESM) return springFallback;
     try {
       const motionPromise = import('https://cdn.jsdelivr.net/npm/motion@12/+esm');
       const timeoutPromise = new Promise((_, reject) =>
@@ -2146,7 +2221,7 @@ if (year) year.textContent = new Date().getFullYear();
     } catch (_) {
       // Offline or blocked CDN: seamlessly use calibrated spring fallback
     }
-    return buildSpringFallback();
+    return springFallback;
   };
 
   loadMotionWithFallback().then(runMotion);
