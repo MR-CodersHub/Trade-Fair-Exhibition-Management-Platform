@@ -13996,6 +13996,50 @@ footer > :where(.container),
   }
 }
 
+/* Global Framer Motion Scroll Progress Bar & Conflict Guards */
+.fm-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  background: linear-gradient(90deg, #FF5E2B 0%, #FB923C 55%, #38BDF8 100%);
+  box-shadow: 0 0 12px rgba(255, 94, 43, 0.45);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+html.fm-ready .reveal {
+  transition: none;
+}
+
+html.fm-ready .reveal .event-card,
+html.fm-ready .reveal .industry-panel,
+html.fm-ready .reveal .quad-card,
+html.fm-ready .reveal .tier-card,
+html.fm-ready .reveal .step-pill-item,
+html.fm-ready .reveal .gallery-tile {
+  opacity: 1;
+  transform: none;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-scroll-progress {
+    display: none;
+  }
+  .reveal,
+  .reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* =========================================================
    MOBILE RESPONSIVE HOTFIXES (Home, About Us, Floor Plan, Gallery)
    ========================================================= */

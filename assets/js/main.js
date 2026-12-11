@@ -101,24 +101,8 @@ $$('[data-booth]').forEach((b) => {
   });
 });
 
-// Scroll reveal animations
+// Scroll reveal fallback (enhanced sitewide by initFramerMotionEngine below)
 const revealEls = $$('.reveal');
-if (revealEls.length && 'IntersectionObserver' in window) {
-  const revealObs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  revealEls.forEach((el) => revealObs.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('is-visible'));
-}
 
 // Animated stat counters
 const countEls = $$('[data-count]');
@@ -1767,3 +1751,403 @@ if ($('#faqAccordionList')) {
 // Dynamic copyright year
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+// ============================================================================
+// FRAMER MOTION SITEWIDE CHOREOGRAPHY ENGINE (Every Page, Every Section)
+// Powered by Motion (Framer Motion DOM ESM) with built-in Spring WAAPI fallback
+// ============================================================================
+(function initFramerMotionSitewide() {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced) {
+    $$('.reveal').forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('fm-ready');
+
+  // Physics-accurate damped spring WAAPI fallback when offline or over file://
+  const buildSpringFallback = () => {
+    const springCubic = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const animate = (target, keyframes, options = {}) => {
+      const els =
+        typeof target === 'string'
+          ? $$(target)
+          : target instanceof Element
+            ? [target]
+            : [...(target || [])];
+      const baseDelay = typeof options.delay === 'number' ? options.delay : 0;
+      const durationMs = Math.round((options.duration || 0.62) * 1000);
+      const easing = options.type === 'spring' ? springCubic : options.ease || springCubic;
+
+      const anims = [];
+      els.forEach((el, idx) => {
+        if (!el || !el.animate) return;
+        const delaySec =
+          typeof options.delay === 'function' ? options.delay(idx, els.length) : baseDelay;
+        const kf = {};
+        if (keyframes.opacity !== undefined) kf.opacity = keyframes.opacity;
+        if (keyframes.transform !== undefined) kf.transform = keyframes.transform;
+        else if (keyframes.y !== undefined || keyframes.x !== undefined || keyframes.scale !== undefined) {
+          const fromX = Array.isArray(keyframes.x) ? keyframes.x[0] : 0;
+          const toX = Array.isArray(keyframes.x) ? keyframes.x[1] : keyframes.x ?? 0;
+          const fromY = Array.isArray(keyframes.y) ? keyframes.y[0] : 0;
+          const toY = Array.isArray(keyframes.y) ? keyframes.y[1] : keyframes.y ?? 0;
+          const fromS = Array.isArray(keyframes.scale) ? keyframes.scale[0] : 1;
+          const toS = Array.isArray(keyframes.scale) ? keyframes.scale[1] : keyframes.scale ?? 1;
+          kf.transform = [
+            `translate3d(${fromX}px, ${fromY}px, 0) scale(${fromS})`,
+            `translate3d(${toX}px, ${toY}px, 0) scale(${toS})`
+          ];
+        }
+        const a = el.animate(kf, {
+          duration: durationMs,
+          delay: Math.max(0, Math.round(delaySec * 1000)),
+          easing,
+          fill: 'forwards'
+        });
+        a.finished
+          .then(() => {
+            if (kf.opacity) el.style.opacity = String(Array.isArray(kf.opacity) ? kf.opacity.at(-1) : kf.opacity);
+            if (kf.transform) {
+              const lastT = Array.isArray(kf.transform) ? kf.transform.at(-1) : kf.transform;
+              el.style.transform = /translate3d\(0px,\s*0px,\s*0px\)\s*scale\(1\)/.test(lastT) ? 'none' : lastT;
+            }
+            try { a.cancel(); } catch (_) {}
+          })
+          .catch(() => {});
+        anims.push(a);
+      });
+      return {
+        finished: Promise.all(anims.map((a) => a.finished.catch(() => {})))
+      };
+    };
+
+    const stagger = (step = 0.05, opts = {}) => {
+      const start = opts.startDelay || 0;
+      return (i) => start + i * step;
+    };
+
+    const inView = (target, cb, opts = {}) => {
+      const els =
+        typeof target === 'string'
+          ? $$(target)
+          : target instanceof Element
+            ? [target]
+            : [...(target || [])];
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => cb(el));
+        return () => {};
+      }
+      const threshold = typeof opts.amount === 'number' ? opts.amount : 0.04;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              cb(entry.target, entry);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold, rootMargin: '0px 0px -30px 0px' }
+      );
+      els.forEach((el) => obs.observe(el));
+      return () => obs.disconnect();
+    };
+
+    const scroll = (cb) => {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          cb(Math.min(1, Math.max(0, window.scrollY / max)));
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      return () => window.removeEventListener('scroll', onScroll);
+    };
+
+    return { animate, inView, scroll, stagger, isFallback: true };
+  };
+
+  // Synchronous pre-hide for below-the-fold sections & items so scrolling never flashes unstyled states
+  const HERO_SEL = '.home-orbital-hero, .hero-ref, .ed-hero, .page-hero, .gl-hero, .auth-split';
+  const ITEM_SEL = [
+    '.section-head', '.panoramic-head', '.fp-center-head', '.ab-impact-head',
+    '.ev-flagship-editorial', '.ev-ticket-shell', '.reg-focused-summary', '.reg-switcher',
+    '.reg-multi-form', '.reg-summary-card', '.pp-toc', '.pp-card', '.fp-flow-banner',
+    '.fp-board', '.fp-inspector', '.fp-wayfind-map', '.fp-brand-preview', '.form-panel',
+    '.ct-support-card', '.ct-addr-card', '.ct-map-frame', '.ct-plan-shell', '.ct-polaroid-box',
+    '.ab-story-interactive', '.ab-plan-inner', '.ev-cal-box', '.cal-spot-card',
+    '.sp-why-visual', '.sp-excl-stage', '.sp-consult-card', '.gl-sector-stage',
+    '.gl-zig-row', '.gl-share-copy', '.cta', '.mb-toolbar',
+    '.quad-card', '.mini-expo-card', '.event-card', '.industry-panel', '.expertise-row',
+    '.steps-promo-card', '.step-pill-item', '.steps-right-showcase', '.tier-card', '.gallery-tile',
+    '.ab-halo-circle', '.ab-mv-card', '.ab-diff-row', '.ab-impact-card', '.hub-card', '.why-node',
+    '.ab-member-card', '.ab-ref-vcard', '.ab-polaroid', '.ab-journal-card',
+    '.ev-industry-chip', '.ev-discover-card', '.ev-pin-node', '.ev-why-item',
+    '.ev-stub-card', '.ev-phys-ticket', '.ev-cta-tile',
+    '.ed-purpose-box', '.ed-dossier-card', '.ed-ov-box', '.ed-zone-item',
+    '.ed-sched-item', '.ed-partner-card', '.ed-faq-item', '.ed-cta-box',
+    '.fp-finder-card', '.fp-status-card', '.fp-type-card', '.fp-hall-card',
+    '.fp-amenity-card', '.fp-timeline-step', '.fp-brand-option',
+    '.sp-why-pillar', '.sp-tier', '.sp-excl-item', '.sp-logo-tile',
+    '.gl-pano-card', '.gl-portrait-card', '.gl-video-card', '.gl-sector-btn', '.gl-voice-card',
+    '.ct-info-block', '.ct-team-row', '.vis-tier-card', '.mb-kpi', '.mb-card',
+    '.footer-grid > *'
+  ].join(', ');
+
+  // Skip elements whose transform/opacity are driven by continuous CSS keyframes or JS zoom/drag
+  const isProtectedMotion = (el) =>
+    el.closest('.gl-film-track, .ab-marquee-track, .fp-canvas, .home-building-layer, .ab-montage-layer, .ab-orbit-stage, .home-sphere-stage') ||
+    el.classList.contains('collage-side-left') ||
+    el.classList.contains('collage-side-right') ||
+    el.classList.contains('collage-center-circle');
+
+  const sections = $$('main > section, body > section, footer.footer');
+  const vh = window.innerHeight || 800;
+
+  // Arm non-hero below-the-fold sections cleanly right away
+  sections.forEach((sec) => {
+    if (sec.matches(HERO_SEL)) return;
+    const rect = sec.getBoundingClientRect();
+    const isBelowFold = rect.top > vh * 0.94;
+    if (isBelowFold && !sec.classList.contains('is-visible')) {
+      sec.style.opacity = '0';
+      sec.style.transform = 'translate3d(0, 26px, 0)';
+      sec.dataset.fmPending = '1';
+      $$(ITEM_SEL, sec).forEach((item) => {
+        if (item.hidden || isProtectedMotion(item)) return;
+        item.style.transition = 'none';
+        item.style.opacity = '0';
+        item.style.transform = 'translate3d(0, 20px, 0) scale(0.98)';
+        item.dataset.fmItem = '1';
+      });
+    }
+  });
+
+  // Inject Framer Motion top scroll progress bar
+  let progressBar = $('.fm-scroll-progress');
+  if (!progressBar) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'fm-scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progressBar);
+  }
+
+  const runMotion = (Motion) => {
+    const { animate, inView, scroll, stagger } = Motion;
+    const springOpts = { type: 'spring', stiffness: 215, damping: 24, mass: 0.9 };
+
+    // 1. Scroll progress bar synced via Motion scroll()
+    scroll((info) => {
+      const p = typeof info === 'number' ? info : (info?.y?.progress ?? 0);
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+    });
+
+    // Helper: clean animation restoring hover transitions afterward
+    const springIn = (els, fromTransform, delayVal, extraOpts = {}) => {
+      const list = [...(els || [])].filter((el) => el && !el.hidden && !isProtectedMotion(el));
+      if (!list.length) return;
+      const { opacity: customOpacity, ...animOpts } = extraOpts;
+      list.forEach((el) => {
+        el.style.transition = 'none';
+      });
+      const ctrl = animate(
+        list,
+        {
+          opacity: customOpacity || [0, 1],
+          transform: [fromTransform, 'translate3d(0px, 0px, 0px) scale(1)']
+        },
+        {
+          ...springOpts,
+          duration: 0.65,
+          delay: delayVal,
+          ...animOpts
+        }
+      );
+      if (ctrl && ctrl.finished) {
+        ctrl.finished.then(() => {
+          list.forEach((el) => {
+            el.style.transition = '';
+            el.style.opacity = '';
+            el.style.transform = '';
+            delete el.dataset.fmItem;
+          });
+        }).catch(() => {});
+      } else {
+        setTimeout(() => {
+          list.forEach((el) => {
+            el.style.transition = '';
+            el.style.opacity = '';
+            el.style.transform = '';
+            delete el.dataset.fmItem;
+          });
+        }, 900);
+      }
+    };
+
+    // 2. Above-the-fold Hero Section Immediate Framer Motion Choreography (All 15 Pages)
+    const hero = $(HERO_SEL);
+    if (hero) {
+      hero.classList.add('is-visible');
+      const heroCopyTargets = $$(
+        '.home-hero-pill, .breadcrumbs, .eyebrow, .auth-gold-kicker, .reg-flow-steps, .auth-visual-top, .home-hero-copy > h1, .hero-ref-copy > h1, .ed-hero h1, .page-hero h1, .gl-hero h1, .auth-visual-copy > h2, .auth-header > *, .home-hero-copy > p, .hero-ref-copy > p, .ed-hero p, .page-hero p, .gl-hero p, .auth-visual-copy > p, .faq-search-bar, .hero-ref-actions, .cta-actions',
+        hero
+      );
+      const heroCards = $$(
+        '.home-feat-item, .sp-stat-pill, .ed-hero-stat, .pillar-card, .trio-card, .spotlight-card, .mb-kpi, .gl-hero-card, .auth-card, .auth-field, .auth-role-tabs, .auth-meta-row, .auth-footer',
+        hero
+      );
+
+      springIn(heroCopyTargets, 'translate3d(0px, 22px, 0px) scale(0.985)', stagger(0.055), { opacity: [0.15, 1] });
+      springIn(heroCards, 'translate3d(0px, 24px, 0px) scale(0.96)', stagger(0.05, { startDelay: 0.12 }), { opacity: [0.12, 1] });
+
+      // Subtle scroll parallax on hero backdrops
+      const heroBackdrop = $('.hero-top-bg, .ed-hero-bg, .gl-hero-backdrop, .home-hero-cosmos', hero);
+      if (heroBackdrop) {
+        scroll((info) => {
+          const p = typeof info === 'number' ? info : (info?.y?.progress ?? 0);
+          const shift = Math.min(48, Math.round(p * 140));
+          heroBackdrop.style.transform = `translate3d(0, ${shift}px, 0)`;
+        });
+      }
+    }
+
+    // 3. Every Content Section & Footer Viewport Choreography
+    const triggerSection = (sec) => {
+      if (sec.dataset.fmDone) return;
+      sec.dataset.fmDone = '1';
+      delete sec.dataset.fmPending;
+      sec.classList.add('is-visible');
+
+      sec.style.transition = 'none';
+      const secCtrl = animate(
+        sec,
+        {
+          opacity: [parseFloat(getComputedStyle(sec).opacity) < 0.9 ? 0 : 1, 1],
+          transform: [
+            sec.style.transform && sec.style.transform !== 'none'
+              ? sec.style.transform
+              : 'translate3d(0px, 22px, 0px)',
+            'translate3d(0px, 0px, 0px)'
+          ]
+        },
+        { ...springOpts, duration: 0.58 }
+      );
+      const clearSec = () => {
+        sec.style.transition = '';
+        sec.style.opacity = '';
+        sec.style.transform = '';
+      };
+      if (secCtrl?.finished) secCtrl.finished.then(clearSec).catch(clearSec);
+      else setTimeout(clearSec, 700);
+
+      const items = $$(ITEM_SEL, sec).filter((el) => !el.hidden && !isProtectedMotion(el));
+      if (items.length) {
+        springIn(
+          items.slice(0, 28),
+          'translate3d(0px, 22px, 0px) scale(0.975)',
+          stagger(0.045, { startDelay: 0.04 })
+        );
+        // Any remaining items beyond 28 reveal cleanly without huge delays
+        if (items.length > 28) {
+          springIn(items.slice(28), 'translate3d(0px, 16px, 0px) scale(0.985)', 0.18);
+        }
+      }
+    };
+
+    sections.forEach((sec) => {
+      if (sec.matches(HERO_SEL)) return;
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= vh * 0.94) {
+        triggerSection(sec);
+      } else {
+        inView(sec, () => triggerSection(sec), { amount: 0.04 });
+      }
+    });
+
+    // Safety net: ensure hash-jumps or rapid scrolls never leave a visible section unrevealed
+    let safetyTimer = null;
+    const sweepVisibleSections = () => {
+      const viewH = window.innerHeight || 800;
+      sections.forEach((sec) => {
+        if (sec.dataset.fmDone) return;
+        const r = sec.getBoundingClientRect();
+        if (r.top < viewH * 0.98) {
+          triggerSection(sec);
+        }
+      });
+    };
+    window.addEventListener('scroll', () => {
+      clearTimeout(safetyTimer);
+      safetyTimer = setTimeout(sweepVisibleSections, 120);
+    }, { passive: true });
+    setTimeout(sweepVisibleSections, 900);
+
+    // 4. Tactile Spring Hover & Tap Micro-Interactions on Buttons & Filter Chips
+    const interactiveEls = $$(
+      '.btn, .btn-pill-coral, .btn-pill-glass, .filter-btn, .ev-cat-btn, .tab-btn, .fp-hall-tab, .gl-sector-btn'
+    );
+    interactiveEls.forEach((btn) => {
+      btn.addEventListener('pointerenter', () => {
+        animate(btn, { transform: 'translate3d(0px, -2px, 0px) scale(1.02)' }, { type: 'spring', stiffness: 420, damping: 24, duration: 0.28 });
+      });
+      btn.addEventListener('pointerleave', () => {
+        animate(btn, { transform: 'translate3d(0px, 0px, 0px) scale(1)' }, { type: 'spring', stiffness: 360, damping: 24, duration: 0.28 });
+      });
+      btn.addEventListener('pointerdown', () => {
+        animate(btn, { transform: 'translate3d(0px, 0px, 0px) scale(0.96)' }, { type: 'spring', stiffness: 520, damping: 28, duration: 0.16 });
+      });
+      btn.addEventListener('pointerup', () => {
+        animate(btn, { transform: 'translate3d(0px, -2px, 0px) scale(1.02)' }, { type: 'spring', stiffness: 450, damping: 22, duration: 0.24 });
+      });
+    });
+
+    // 5. Filter & Tab Switch Spring Pop
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-filter], [data-mb-tab], [data-faq-cat], [data-tab]');
+      if (!trigger) return;
+      const scope = trigger.closest('section') || document;
+      requestAnimationFrame(() => {
+        const shown = $$(
+          '.event-card:not([hidden]), .mb-card, .ed-faq-item:not([hidden]), .gl-pano-card, .ev-discover-card:not([hidden])',
+          scope
+        ).slice(0, 12);
+        if (shown.length) {
+          animate(
+            shown,
+            { opacity: [0.55, 1], transform: ['translate3d(0px, 12px, 0px) scale(0.975)', 'translate3d(0px, 0px, 0px) scale(1)'] },
+            { ...springOpts, duration: 0.42, delay: stagger(0.03) }
+          );
+        }
+      });
+    });
+  };
+
+  // Load real Framer Motion DOM engine (motion@12 ESM) with fast fallback guarantee
+  const loadMotionWithFallback = async () => {
+    const canFetchESM = location.protocol === 'http:' || location.protocol === 'https:';
+    if (!canFetchESM) return buildSpringFallback();
+    try {
+      const motionPromise = import('https://cdn.jsdelivr.net/npm/motion@12/+esm');
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Motion CDN timeout')), 450)
+      );
+      const fm = await Promise.race([motionPromise, timeoutPromise]);
+      if (fm && typeof fm.animate === 'function' && typeof fm.inView === 'function') {
+        return fm;
+      }
+    } catch (_) {
+      // Offline or blocked CDN: seamlessly use calibrated spring fallback
+    }
+    return buildSpringFallback();
+  };
+
+  loadMotionWithFallback().then(runMotion);
+})();
